@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：アジア・太平洋戦争（第二次世界大戦と敗戦への道）</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 55%, #312e81 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-landmark"></i> 高校日本史探究 プリントNo.64 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>アジア・太平洋戦争マスタークイズ</span>
+        </h1>
+        <p class="text-indigo-100 text-xs md:text-sm mt-1">第二次世界大戦勃発・近衛新体制（大政翼賛会・日独伊三国同盟・日ソ中立条約）・ABCD包囲陣・真珠湾奇襲〜戦時動員・沖縄戦・原爆投下・ポツダム宣言受諾まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-indigo-800 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-earth-asia"></i><i class="fa-solid fa-scroll"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">アジア・太平洋戦争 全25問マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.64（全2ページ）の全範囲（平沼・阿部・米内内閣と第二次世界大戦勃発・ノモンハン事件と「北守南進」・大政翼賛会と下部組織・国民学校令・北部／南部仏印進駐・日独伊三国同盟・日ソ中立条約・ABCD包囲陣と輸入依存グラフ・ハルノートと真珠湾奇襲・ミッドウェー海戦・大東亜会議・翼賛選挙・学徒出陣と勤労動員・食糧管理法・サイパン陥落・学童疎開と東京大空襲・ヤルタ／ポツダム会談・沖縄戦・広島／長崎原爆投下・終戦の詔勅と東久邇宮内閣・朝鮮／台湾の皇民化政策）を徹底網羅した4択小テストです！
+            </p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-4 mb-6 text-left border border-indigo-200">
+                <h3 class="font-bold text-indigo-950 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-indigo-700"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-indigo-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによるBGM・正解／不正解効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント64要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-900 to-slate-900 hover:from-indigo-800 hover:to-slate-800 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-indigo-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-indigo-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 25</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-slate-950 text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音・BGMオン/オフ" class="text-gray-500 hover:text-indigo-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-indigo-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-indigo-700 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-indigo-800 tracking-wider uppercase">アジア・太平洋戦争 (No.64)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-900 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-950 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-700 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-indigo-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-5 mb-5 border border-indigo-200">
+                <div class="text-xs text-indigo-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-slate-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-indigo-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-indigo-950">25問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-indigo-800 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント64要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-indigo-100/80 text-xs">
+        高校日本史探究 授業プリントNo.64「アジア・太平洋戦争」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-indigo-800"></i> アジア・太平洋戦争（プリントNo.64）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">開戦前の外交転換・戦時総動員体制・敗戦までの流れを整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-950 block mb-1">🌐 1. 第二次世界大戦の勃発と近衛新体制（1939〜1941年）</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>平沼騏一郎内閣（1939）</b>：<b>ノモンハン事件</b>でソ連に敗北し「北守南進」へ転換。米の<b>日米通商航海条約廃棄通告</b>（1939.7→1940.1失効）と<b>独ソ不可侵条約</b>締結（1939.8）を受け、「欧州情勢は複雑怪奇」と声明し総辞職。</li>
+                        <li><b>阿部信行・米内光政内閣（1939〜40）</b>：1939.9独軍ポーランド侵攻で第二次世界大戦勃発→両内閣とも<b>大戦不介入</b>を表明。1940年独軍パリ占領で「バスに乗り遅れるな」の風潮が高まる。</li>
+                        <li><b>第2次・第3次近衛文麿内閣（1940〜41）</b>：<b>新体制運動</b>で全政党を解散させ<b>大政翼賛会</b>結成（1940.10・下部組織＝町内会・部落会・隣組・大日本産業報国会など）、1941年<b>国民学校令</b>。外交では<b>北部仏印進駐</b>・<b>日独伊三国同盟</b>（1940.9・松岡洋右外相）・<b>日ソ中立条約</b>（1941.4）。1941.7の<b>南部仏印進駐</b>で米が対日石油輸出全面禁止・資産凍結（<b>ABCD包囲陣</b>）。9月6日御前会議で<b>帝国国策遂行綱領</b>決定→10月<b>東条英機</b>内閣へ。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-950 block mb-1">⚔️ 2. 太平洋戦争の展開と戦時下の国内政治・生活（1941〜1944年）</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>開戦と戦局の転換</b>：<b>ハル＝ノート</b>提示で日米交渉決裂→1941年12月8日、海軍の<b>ハワイ真珠湾奇襲</b>・陸軍の<b>マレー半島上陸</b>で開戦。1942年6月の<b>ミッドウェー海戦</b>敗北を転機に戦局悪化。1943年11月<b>大東亜会議</b>（「大東亜共栄圏」）。</li>
+                        <li><b>翼賛選挙と動員体制</b>：1942年4月<b>翼賛選挙</b>（推薦候補が約8割当選→翼賛政治会）。兵力不足に対し1943年<b>学徒出陣</b>（文科系学生の徴兵猶予停止）、労働力不足に対し中学生以上の<b>勤労動員</b>・独身女性の<b>女子挺身隊</b>、1942年<b>食糧管理法</b>制定（主食の国家管理）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-slate-100 rounded-xl border border-slate-300">
+                    <span class="font-bold text-slate-900 block mb-1">🕊️ 3. 敗戦への道と植民地支配（1944〜1945年）</span>
+                    <ul class="list-disc list-inside space-y-1 text-slate-900">
+                        <li><b>戦局悪化と内閣交代</b>：1944年7月<b>サイパン島陥落</b>→東条内閣総辞職→<b>小磯国昭内閣</b>。1944.11〜本土空襲本格化（<b>学童疎開</b>・1945.3<b>東京大空襲</b>）。1945.2<b>ヤルタ会談</b>（ソ連の対日参戦密約）、4〜6月<b>沖縄戦</b>（ひめゆり隊・鉄血勤皇隊・県民約12万人以上犠牲）→<b>鈴木貫太郎内閣</b>。</li>
+                        <li><b>ポツダム宣言受諾と終戦</b>：1945.7<b>ポツダム会談</b>・ポツダム宣言発表→8月6日<b>広島</b>原爆投下→8月8日ソ連対日参戦→8月9日<b>長崎</b>原爆投下→8月14日ポツダム宣言受諾決定→8月15日<b>終戦の詔勅</b>（玉音放送）→<b>東久邇宮稔彦内閣</b>（初の皇族内閣）・9月2日降伏文書調印。</li>
+                        <li><b>朝鮮・台湾の戦時支配</b>：<b>皇民化政策</b>（神社参拝強制・日本語教育徹底・「皇国臣民ノ誓詞」・<b>創氏改名</b>）、徴兵制施行（朝鮮1943・台湾1945）、強制連行・（従軍）慰安婦問題。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-900 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound & BGM Engine
+        // ==========================================
+        const sound = {
+            ctx: null,
+            isMuted: false,
+            bgmTimer: null,
+            bgmStep: 0,
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            playTone(freq, type, duration, delay = 0, gainVal = 0.15) {
+                if (this.isMuted) return;
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+
+                gain.gain.setValueAtTime(gainVal, this.ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(this.ctx.currentTime + delay);
+                osc.stop(this.ctx.currentTime + delay + duration);
+            },
+
+            startBGM() {
+                this.stopBGM();
+                if (this.isMuted) return;
+                const melody = [329.63, 392.00, 440.00, 493.88, 440.00, 392.00, 329.63, 293.66];
+                this.bgmStep = 0;
+                this.bgmTimer = setInterval(() => {
+                    if (this.isMuted) return;
+                    const freq = melody[this.bgmStep % melody.length];
+                    this.playTone(freq, 'sine', 0.25, 0, 0.032);
+                    this.bgmStep++;
+                }, 400);
+            },
+
+            stopBGM() {
+                if (this.bgmTimer) {
+                    clearInterval(this.bgmTimer);
+                    this.bgmTimer = null;
+                }
+            },
+
+            playCorrect() {
+                this.playTone(523.25, 'triangle', 0.14, 0, 0.22);    // C5
+                this.playTone(659.25, 'triangle', 0.14, 0.09, 0.22); // E5
+                this.playTone(783.99, 'triangle', 0.28, 0.18, 0.25); // G5
+            },
+
+            playWrong() {
+                this.playTone(233.08, 'sawtooth', 0.18, 0, 0.16);    // Bb3
+                this.playTone(174.61, 'sawtooth', 0.32, 0.14, 0.16); // F3
+            },
+
+            playFinish() {
+                this.stopBGM();
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', 0.25, i * 0.11, 0.22);
+                });
+            }
+        };
+
+        function toggleSound() {
+            sound.isMuted = !sound.isMuted;
+            const icon = document.getElementById('sound-icon');
+            if (sound.isMuted) {
+                icon.className = 'fa-solid fa-volume-xmark text-red-500';
+                sound.stopBGM();
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                sound.init();
+                if (!quizScreen.classList.contains('hidden')) {
+                    sound.startBGM();
+                }
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (25 Questions - Sheet No.64)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 平沼騏一郎内閣と1939年の国際情勢 (No.64)",
+                question: "1939（昭和14）年の平沼騏一郎内閣期に起こった出来事と、内閣総辞職の直接の契機となった声明の正しい組み合わせはどれか？",
+                correctAnswer: "ノモンハン事件での敗北により侵略方針を「北守南進」へ転換し、独ソ不可侵条約締結（1939.8）を受け「欧州情勢は複雑怪奇」と声明して総辞職した。",
+                dummyAnswers: [
+                    "盧溝橋事件の勃発を受け「国民政府ヲ対手トセズ」と声明して総辞職した。",
+                    "張鼓峰事件で勝利したのち、日独伊三国同盟の締結を宣言して総辞職した。",
+                    "真珠湾奇襲攻撃の成功を受け、大東亜共栄圏の建設を宣言して総辞職した。"
+                ],
+                explanation: "平沼内閣は日独防共協定の強化（軍事同盟化）を協議していましたが、同盟交渉中のドイツが仮想敵国であったソ連と1939年8月に「独ソ不可侵条約」を結んだため、「欧州情勢は複雑怪奇」との声明を残して総辞職しました！"
+            },
+            {
+                category: "2. 第二次世界大戦勃発と阿部・米内内閣 (No.64)",
+                question: "1939年9月のドイツ軍によるポーランド侵攻（第二次世界大戦勃発）時の「阿部信行内閣」、および1940年1月成立の「米内光政内閣」がともに掲げた外交方針は何か？",
+                correctAnswer: "欧州の戦争には介入せず、日中戦争の解決に専念する「大戦不介入」の方針",
+                dummyAnswers: [
+                    "直ちにドイツ・イタリアと同盟を結んでイギリス・フランスに宣戦布告する方針",
+                    "アメリカ・イギリスと軍事同盟を結び、ソ連へ共同出兵する方針",
+                    "中国から日本軍を全面撤兵させ、国際連盟に復帰する方針"
+                ],
+                explanation: "阿部信行内閣と米内光政内閣は、第二次世界大戦への「不介入」を表明しました。しかし1940年春にドイツ軍がオランダ・ベルギーを破りパリを占領すると、「バスに乗り遅れるな」と親独派・陸軍が米内内閣を倒閣しました！"
+            },
+            {
+                category: "3. 近衛新体制運動と大政翼賛会（1940年） (No.64)",
+                question: "1940（昭和15）年7月に成立した第2次近衛文麿内閣のもと、すべての政党が解散して合流し、同年10月に近衛首相を総裁として結成された上意下達の官製国民統合組織は何か？",
+                correctAnswer: "大政翼賛会（たいせいよくさんかい）",
+                dummyAnswers: [
+                    "翼賛政治会（よくさんせいじかい）",
+                    "立憲政友会（りっけんせいゆうかい）",
+                    "国民義勇隊（こくみんぎゆうたい）"
+                ],
+                explanation: "「新体制運動」によって無産政党から立憲政友会・立憲民政党まで既存の政党はすべて自発的に解党し、1940年10月に「大政翼賛会」が結成されました（のちに政治結社ではなく「公事結社」と位置づけられました）！"
+            },
+            {
+                category: "4. 大政翼賛会の下部組織と大日本産業報国会 (No.64)",
+                question: "大政翼賛会の下部組織・関連団体（プリントNo.64の組織図）に関する記述として、誤っているものはどれか？",
+                correctAnswer: "労働組合を保護・育成するために総同盟を拡大して「大日本産業報国会」が結成された。",
+                dummyAnswers: [
+                    "都市部の町内会、農村部の部落会、その下の約10戸単位の隣組（隣保班）が末端組織とされた。",
+                    "労働組合は解散させられ、労資一体で戦争に協力する「大日本産業報国会」（1940）が結成された。",
+                    "実践部隊として「大日本翼賛壮年団」（団員120万人）や、既存の婦人団体を統合した「大日本婦人会」（団員2000万人）などが置かれた。"
+                ],
+                explanation: "従来の労働組合はすべて解散させられ、経営者と労働者が一体となって軍需生産に励む官製組織「大日本産業報国会」（1940）に吸収されました。また「隣組」は回覧板や配給・防空訓練・相互監視の単位となりました！"
+            },
+            {
+                category: "5. 国民学校令の制定（1941年） (No.64)",
+                question: "1941（昭和16）年3月に制定された「国民学校令」の内容として正しいものはどれか？",
+                correctAnswer: "従来の「小学校」を「国民学校」と改称し、「皇国の道に則りて初等普通教育を施し国民の基礎的錬成を為す」ことを目的として皇民教育を徹底した。",
+                dummyAnswers: [
+                    "小学校・中学校・大学をすべて廃止し、すべての児童を10歳から工場へ勤労動員した。",
+                    "義務教育年限を4年間に短縮し、英語教育を必修科目として大幅に拡充した。",
+                    "男女共学の6・3・3・4制を導入し、教育委員会制度を創設した。"
+                ],
+                explanation: "1941年の「国民学校令」により小学校は「国民学校」（初等科6年・高等科2年）と改められ、「少国民」として忠君愛国・軍国主義教育が徹底されました！"
+            },
+            {
+                category: "6. 北部仏印進駐と日独伊三国同盟（1940年9月） (No.64)",
+                question: "第2次近衛文麿内閣の外相・松岡洋右が推進し、1940年9月27日に調印された「日独伊三国同盟」の内容（プリントNo.64の条文要旨）として、誤っているものはどれか？",
+                correctAnswer: "ソ連を最大の仮想敵国と定め、独ソ戦が始まった際には日本が直ちにシベリアへ侵攻する義務を負った。",
+                dummyAnswers: [
+                    "日本はドイツ・イタリアのヨーロッパにおける新秩序建設の指導的地位を認め、尊重する。",
+                    "ドイツ・イタリアは日本の大東亜における新秩序建設の指導的地位を認め、尊重する。",
+                    "ヨーロッパの戦争または日中戦争に現在参戦していない第3国（アメリカを想定）が参戦したとき、日独伊は相互援助する（ソ連への適用は除外）。"
+                ],
+                explanation: "条文第4項にある通り、日独伊三国同盟は「ソ連への適用を除外」し、ヨーロッパ戦線への参戦が懸念されていた「アメリカを仮想敵国とする軍事同盟」でした！同月に日本軍は援蔣ルート遮断のため「北部仏印進駐」も行っています。"
+            },
+            {
+                category: "7. 日ソ中立条約と独ソ戦争・関特演（1941年） (No.64)",
+                question: "1941（昭和16）年4月に松岡洋右外相がモスクワで締結した「日ソ中立条約」（有効期間5年）の直後、同年6月に発生した出来事と日本陸軍の対応はどれか？",
+                correctAnswer: "ドイツが日ソ中立条約を無視してソ連に侵攻（独ソ戦争開始）したため、日本陸軍は対ソ開戦準備のため「関東軍特種演習（関特演）」で70万の大軍を満州に集結させたが、のちに中止して南進を決定した。",
+                dummyAnswers: [
+                    "ソ連が直ちに満州国へ侵攻したため、日本はアメリカと軍事同盟を結んで対抗した。",
+                    "日本は日ソ中立条約に基づき、ドイツに対して宣戦布告を行った。",
+                    "松岡洋右外相が英米との協調外交を主導し、中国からの全面撤兵を実現した。"
+                ],
+                explanation: "1941年4月に日ソ中立条約を結んだわずか2ヶ月後の6月22日に「独ソ戦争」が勃発！日本は「関特演」で北進（対ソ戦）も準備しましたが、ソ連軍の抵抗が強く7月に北進を断念し、南部仏印進駐（南進）へ踏み切りました！"
+            },
+            {
+                category: "8. 南部仏印進駐とABCD包囲陣（1941年7〜8月） (No.64)",
+                question: "1941年7月、第3次近衛内閣（松岡外相を更迭して組閣）が「南部仏印進駐」を強行したことでアメリカ・イギリス・オランダがとった対抗措置と、それを表現した呼び名の組み合わせはどれか？",
+                correctAnswer: "対抗措置：アメリカの在米日本資産凍結・対日石油輸出全面禁止 ／ 呼び名：ABCD包囲陣（米・英・中・蘭による対日経済封鎖）",
+                dummyAnswers: [
+                    "対抗措置：国際連盟によるリットン調査団の派遣 ／ 呼び名：ワシントン体制",
+                    "対抗措置：ソ連による南樺太の返還要求 ／ 呼び名：三国干渉",
+                    "対抗措置：イギリスの日英同盟破棄通告 ／ 呼び名：ブロック経済"
+                ],
+                explanation: "1939年7月の日米通商航海条約廃棄通告（1940.1失効）に続き、1941年7月の南部仏印進駐を機にアメリカは「在米日本資産凍結」と「対日石油輸出全面禁止」を発動し、英・中・蘭とともに「ABCD包囲陣」による経済封鎖を完成させました！"
+            },
+            {
+                category: "9. 1940年日本の重要資源輸入依存グラフ読解 (No.64)",
+                question: "プリントNo.64の「1940（昭和15）年における日本の主要軍需物資（鉄類・機械類・石油）の輸入額グラフ」から読み取れる、当時の日本経済の致命的な弱点として最も適切なものはどれか？",
+                correctAnswer: "鉄類（総額3億8500万円中2億6900万円）や機械類（総額2億2500万円中1億4900万円）、石油（総額3億5200万円中2億7000万円）の大部分をアメリカからの輸入に依存しており、アメリカの禁輸措置によって軍需生産・戦争遂行が立ち行かなくなる構造だったこと。",
+                dummyAnswers: [
+                    "鉄類・機械類・石油のすべてをドイツと満州国から100%輸入しており、アメリカからの輸入はゼロだったこと。",
+                    "石油は国内の油田で完全に自給できており、外国から輸入する必要がなかったこと。",
+                    "中国からの石油輸入が全体の8割以上を占めていたこと。"
+                ],
+                explanation: "グラフの通り、1940年時点で日本は鉄類・機械類の約7割、石油の約77%（残りは蘭領東インド＝オランダ領インドネシア）をアメリカに依存していました。そのため1941年8月のアメリカの石油全面禁輸は、日本に「交渉妥結（中国撤兵）」か「開戦（蘭印の油田確保）」かの二者択一を迫りました！"
+            },
+            {
+                category: "10. 帝国国策遂行要領と東条英機内閣の成立（1941年9〜10月） (No.64)",
+                question: "1941年9月6日の御前会議で「10月下旬を目途として対米（英・蘭）戦争準備を完成する」と決定した方針の名称と、日米交渉（野村吉三郎駐米大使とハル国務長官）の行き詰まりから10月に近衛内閣総辞職のあとを受けて成立した内閣はどれか？",
+                correctAnswer: "方針：帝国国策遂行要領（要綱） ／ 内閣：東条英機（とうじょうひでき）内閣（陸相兼任）",
+                dummyAnswers: [
+                    "方針：国策の基準 ／ 内閣：広田弘毅内閣",
+                    "方針：対支政策綱領 ／ 内閣：田中義一内閣",
+                    "方針：大東亜共栄圏宣言 ／ 内閣：小磯国昭内閣"
+                ],
+                explanation: "1941年9月6日の御前会議で「帝国国策遂行要領（要綱）」が決定され、主戦論の東条英機陸相と対立した近衛内閣が10月に総辞職すると、現役陸軍大将の東条英機が首相（陸相・内相も兼任）に就任しました！"
+            },
+            {
+                category: "11. 太平洋戦争の開戦：ハル＝ノートと1941年12月8日 (No.64)",
+                question: "1941年11月26日にアメリカ国務長官が日本に提示し、中国・仏印からの日本軍全面撤兵や日独伊三国同盟の死文化などを要求したため日本側が開戦を決意する直接の契機となった文書と、1941年12月8日の開戦時の軍事行動の組み合わせはどれか？",
+                correctAnswer: "文書：ハル＝ノート ／ 軍事行動：日本海軍によるハワイ真珠湾奇襲攻撃と、陸軍によるイギリス領マレー半島上陸作戦",
+                dummyAnswers: [
+                    "文書：ポツダム宣言 ／ 軍事行動：サイパン島への上陸作戦",
+                    "文書：リットン報告書 ／ 軍事行動：山東省青島への攻撃",
+                    "文書：石井・ランシング協定 ／ 軍事行動：ウラジオストクへの出兵"
+                ],
+                explanation: "アメリカから強硬な「ハル＝ノート」を突きつけられた日本は、1941年12月1日の御前会議で開戦を決定。12月8日未明（現地時間7日）、陸軍がマレー半島に上陸し、海軍がハワイ真珠湾を奇襲攻撃して米英に宣戦布告しました（日本政府は「大東亜戦争」と呼称）！"
+            },
+            {
+                category: "12. 戦局の転換点：ミッドウェー海戦（1942年6月） (No.64)",
+                question: "開戦後約半年間、西太平洋や東南アジア（フィリピン・シンガポール・蘭印・ビルマなど）を制圧した日本軍が、1942（昭和17）年6月に主力空母4隻と多数の熟練パイロットを失って大敗し、太平洋戦争の戦局悪化の決定的な転機となった海戦は何か？",
+                correctAnswer: "ミッドウェー海戦",
+                dummyAnswers: [
+                    "日本海海戦",
+                    "黄海海戦",
+                    "レイテ沖海戦"
+                ],
+                explanation: "1942年6月の「ミッドウェー海戦」での惨敗によって日本海軍は太平洋の制海権・制空権を失い、以後はガダルカナル島撤退（1943.2）など守勢・後退の一途をたどることになりました！"
+            },
+            {
+                category: "13. 大東亜会議の開催（1943年11月） (No.64)",
+                question: "1943（昭和18）年11月、東条英機内閣がアジア諸民族の独立と欧米植民地主義からの解放（大東亜共栄圏の建設）を宣伝して戦争協力を引き出すために東京で開催した国際会議は何か？",
+                correctAnswer: "大東亜会議（満州国・南京国民政府・タイ・フィリピン・ビルマ・自由インド仮政府代表が参加）",
+                dummyAnswers: [
+                    "カイロ会談（米・英・中の首脳が対日処理方針を協議）",
+                    "ワシントン会議（太平洋・極東問題と海軍軍縮を協議）",
+                    "東方会議（田中義一内閣が対支政策綱領を決定）"
+                ],
+                explanation: "日本は「大東亜共栄圏」を掲げて1943年11月に東京で「大東亜会議」を開き「大東亜共同宣言」を採択しましたが、実態は資源の収奪と皇民化・日本語強制を伴う軍政支配でした。同じ1943年11月には米英中の首脳（ローズヴェルト・チャーチル・蔣介石）が「カイロ会談」を開き、日本の無条件降伏と領土返還方針を定めました！"
+            },
+            {
+                category: "14. 翼賛選挙の実施（1942年4月）とグラフ読解 (No.64)",
+                question: "1942（昭和17）年4月に東条英機内閣のもとで行われた第21回衆議院議員総選挙（「翼賛選挙」）の仕組みと結果（プリントNo.64の円グラフ・帯グラフ）について正しいものはどれか？",
+                correctAnswer: "政府の外部団体（翼賛政治体制協議会）が定数466と同数の「推薦候補」を立て、臨時軍事費から選挙資金を流用して激しい干渉を行った結果、推薦候補が381人（全体の81.8%、得票率66.2%）当選し、選挙後に「翼賛政治会」が結成された。",
+                dummyAnswers: [
+                    "すべての候補者が無所属で立候補し、反戦派の非推薦候補が381人当選して東条内閣を倒閣した。",
+                    "満20歳以上の女性に初めて選挙権が与えられ、女性議員が過半数を占めた。",
+                    "立憲政友会と立憲民政党が復活し、二大政党による激しい政権交代が行われた。"
+                ],
+                explanation: "グラフの通り、「翼賛選挙」（1942.4）では推薦候補が全466議席中381議席（得票率66.2%）を占め、非推薦当選者は尾崎行雄や鳩山一郎ら85人にとどまりました。選挙後、すべての議員を統合した「翼賛政治会」が結成されました！"
+            },
+            {
+                category: "15. 兵力・労働力動員：学徒出陣・勤労動員・女子挺身隊 (No.64)",
+                question: "1943年以降の深刻な兵力不足・労働力不足を補うために実施された総動員政策に関する記述として、正しいものはどれか？",
+                correctAnswer: "文科系大学・専門学校生の徴兵猶予を停止して戦場へ送る「学徒出陣」（1943.10神宮外苑出陣学徒壮行会）が行われ、中学校以上の生徒・学生は軍需工場などへ「勤労動員」（累計310万人超）、未婚の独身女性は「女子挺身隊」として動員された。",
+                dummyAnswers: [
+                    "理工系・医学系の学生のみを優先的に戦場へ送り、文科系学生の徴兵猶予は終戦まで完全に維持された。",
+                    "満15歳未満の小学生のみを工場へ勤労動員し、中学生以上の学生は学業に専念させた。",
+                    "女性の工場労働は法律で全面禁止され、すべての軍需工場を外国人労働者のみで稼働させた。"
+                ],
+                explanation: "プリントNo.64の表（1945年3月現在の学徒動員数：合計310万6000人、うち軍需生産194万4000人）が示す通り、学徒出陣・学徒勤労動員・女子挺身隊によって教育現場や日常生活のすべてが戦争へ動員されました！"
+            },
+            {
+                category: "16. 戦時下の生活統制と食糧管理法（1942年） (No.64)",
+                question: "1942（昭和17）年に制定され、主食（米・麦など）の生産・流通・価格・配給を全面的に国家管理下に置いた法律と、当時の国民生活の実態の組み合わせはどれか？",
+                correctAnswer: "法律：食糧管理法 ／ 実態：配給制・切符制のもとで深刻な食糧・物資不足に陥り、都市住民は衣類などを携えて農村へ「買い出し」に出かけたり、代用品（スフなど）を利用したりした。",
+                dummyAnswers: [
+                    "法律：地租改正条例 ／ 実態：米の自由販売が認められ、都市部には輸入食糧が溢れていた。",
+                    "法律：農地調整法 ／ 実態：小作農がすべて自作農となり、配給制度は廃止された。",
+                    "法律：米穀統制法 ／ 実態：政府が余剰米を買い上げて価格下落を防いだ。"
+                ],
+                explanation: "1942年の「食糧管理法」は戦後も長く続いた食管制度の出発点です。当時は配給量だけでは飢えをしのげず、都市住民の農村への「買い出し」や闇市、スフ（ステープル＝ファイバー）などの代用品使用が日常化しました！"
+            },
+            {
+                category: "17. 1943〜1944年の戦局悪化と小磯国昭内閣 (No.64)",
+                question: "1943年9月のイタリア無条件降伏に続き、1944（昭和19）年7月に絶対国防圏の要衝であったマリアナ諸島の島が米軍に占領されたことで東条英機内閣が総辞職に追い込まれた。この島と後継首相の組み合わせはどれか？",
+                correctAnswer: "陥落した島：サイパン島 ／ 後継首相：小磯国昭（こいそくにあき）内閣（米内光政と連立協力）",
+                dummyAnswers: [
+                    "陥落した島：硫黄島 ／ 後継首相：鈴木貫太郎内閣",
+                    "陥落した島：ガダルカナル島 ／ 後継首相：近衛文麿内閣",
+                    "陥落した島：グアム島 ／ 後継首相：東久邇宮稔彦内閣"
+                ],
+                explanation: "1944年7月の「サイパン島陥落」により、米軍の大型爆撃機B29による日本本土空襲が可能となったため、東条内閣は総辞職し、朝鮮総督だった陸軍大将・小磯国昭が内閣を組織しました！"
+            },
+            {
+                category: "18. 本土空襲の本格化・学童疎開・東京大空襲（1944〜1945年） (No.64)",
+                question: "1944年11月からB29による本土空襲が本格化するなかで行われた政策と、1945（昭和20）年3月10日に約10万人の死者を出した空襲の組み合わせはどれか？",
+                correctAnswer: "政策：都市の国民学校児童を農村部へ避難させる「学童疎開」（1944〜） ／ 空襲：東京大空襲（1945.3.10）",
+                dummyAnswers: [
+                    "政策：工場の都市部集中政策 ／ 空襲：真珠湾攻撃",
+                    "政策：屯田兵制度の復活 ／ 空襲：関東大震災",
+                    "政策：五箇条の御誓文発布 ／ 空襲：下関戦争"
+                ],
+                explanation: "本土空襲に備えて1944年から都市部の国民学校初等科3〜6年生の「学童疎開（縁故疎開・集団疎開）」が実施されました。1945年3月10日の「東京大空襲」をはじめ全国の主要都市が焼夷弾攻撃で焦土と化しました！"
+            },
+            {
+                category: "19. ヤルタ会談とポツダム会談（1945年） (No.64)",
+                question: "1945年2月に米・英・ソの3首脳（ローズヴェルト・チャーチル・スターリン）がクリミア半島で開き、ドイツ降伏後2〜3ヶ月後のソ連対日参戦（見返りに南樺太・千島列島引渡しなど）を密約した会談と、同年7月にドイツ降伏後の戦後処理と対日降伏勧告を協議した会談の組み合わせはどれか？",
+                correctAnswer: "1945年2月：ヤルタ会談 ／ 1945年7月：ポツダム会談（トルーマン・チャーチル〔のちアトリー〕・スターリン）",
+                dummyAnswers: [
+                    "1945年2月：カイロ会談 ／ 1945年7月：パリ講和会議",
+                    "1945年2月：ワシントン会議 ／ 1945年7月：サンフランシスコ講和会議",
+                    "1945年2月：大東亜会議 ／ 1945年7月：ロカルノ会議"
+                ],
+                explanation: "1945年2月の「ヤルタ会談」での密約に基づき、ソ連は5月8日のドイツ降伏からちょうど3ヶ月後の8月8日に日ソ中立条約を破って対日参戦しました。7月の「ポツダム会談」では7月26日に米・英・中の名で「ポツダム宣言」が発表されました！"
+            },
+            {
+                category: "20. 沖縄戦（1945年4〜6月）と犠牲者統計 (No.64)",
+                question: "1945年4〜6月に日本で唯一の住民を巻き込んだ激しい地上戦となった「沖縄戦」に関する記述として、プリントNo.64の記述・統計表と合致するものはどれか？",
+                correctAnswer: "小磯内閣が総辞職して鈴木貫太郎内閣が成立するなか、女子学徒の「ひめゆり隊」や男子中等学校生の「鉄血勤皇隊」も動員され、沖縄県出身者の戦没者（一般住民約9万4754人・戦闘協力者約5万5246人・防衛隊約2万8228人など計18万人超、県外日本兵含め計24万4136人）に及ぶ甚大な犠牲を出した。",
+                dummyAnswers: [
+                    "米軍は沖縄本島へは上陸せず、海上封鎖のみで無血開城が実現した。",
+                    "沖縄戦の犠牲者は正規軍人のみであり、一般住民や学徒隊の犠牲者はゼロであった。",
+                    "沖縄戦の勝利によって日本軍はサイパン島を奪還した。"
+                ],
+                explanation: "プリントNo.64の統計表（日本側戦没者24万4136人、うち沖縄県出身者が一般住民・戦闘協力者・防衛隊あわせて17万8000人以上）が示す通り、当時の沖縄県民の約4人に1人が命を落とす凄惨な地上戦となりました！"
+            },
+            {
+                category: "21. 原爆投下・ソ連対日参戦とポツダム宣言受諾（1945年8月） (No.64)",
+                question: "1945（昭和20）年8月の敗戦に至る出来事を、発生した日付の古い順に正しく並べたものはどれか？",
+                correctAnswer: "①広島に原爆投下（8.6） → ②ソ連の対日宣戦布告（8.8） → ③長崎に原爆投下（8.9） → ④ポツダム宣言受諾決定（8.14） → ⑤終戦の詔勅・玉音放送（8.15）",
+                dummyAnswers: [
+                    "①ソ連の対日宣戦布告（8.8） → ②広島に原爆投下（8.6） → ③終戦の詔勅（8.15） → ④長崎に原爆投下（8.9） → ⑤ポツダム宣言受諾決定（8.14）",
+                    "①ポツダム宣言受諾決定（8.14） → ②広島に原爆投下（8.6） → ③長崎に原爆投下（8.9） → ④ソ連の対日宣戦布告（8.8） → ⑤終戦の詔勅（8.15）",
+                    "①長崎に原爆投下（8.9） → ②広島に原爆投下（8.6） → ③ソ連の対日宣戦布告（8.8） → ④終戦の詔勅（8.15） → ⑤ポツダム宣言受諾決定（8.14）"
+                ],
+                explanation: "8月6日広島原爆投下→8月8日ソ連対日参戦（9日未明満州侵攻）→8月9日長崎原爆投下→御前会議での「聖断」を経て8月14日ポツダム宣言受諾を連合国へ通告→8月15日正午の「終戦の詔勅」（玉音放送）という正確な時系列を押さえましょう！"
+            },
+            {
+                category: "22. 広島・長崎の原爆被害統計（プリントNo.64表読解） (No.64)",
+                question: "プリントNo.64の広島・長崎の原爆被害統計表（1946年広島市調査推定・長崎市勢要覧）に関する記述として、適切なものはどれか？",
+                correctAnswer: "広島では当時の推定人口約32万人のうち死亡者11万8661人・重軽傷者7万9130人に達し、長崎でも死者7万3881人・重軽傷者7万4904人に及ぶなど、熱線・爆風・放射線によって両市とも壊滅的な被害を受けた。",
+                dummyAnswers: [
+                    "広島・長崎ともに建物の被害は半壊が数軒あったのみで、全焼・全壊はほとんどなかった。",
+                    "原爆の被害は軍事施設のみに限定され、一般市民の死傷者は両市あわせて1000人未満であった。",
+                    "広島は1945年3月10日に、長崎は1945年12月8日に原爆が投下された。"
+                ],
+                explanation: "表の通り、広島（死者11万8661人、全焼4万7969戸）も長崎（死者7万3881人、全焼1万1574戸）も、都市機能と市民の命が一瞬で奪われ、その後も原爆症（放射線障害）による苦しみが続きました。"
+            },
+            {
+                category: "23. 敗戦直後の内閣と降伏文書調印（1945年8〜9月） (No.64)",
+                question: "1945年8月15日の終戦直後に鈴木貫太郎内閣が総辞職したあとを受けて成立した憲政史上初の皇族内閣と、同年9月2日に東京湾上の米戦艦ミズーリ号艦上で全権・重光葵（外相）と梅津美治郎（参謀総長）が調印した文書の組み合わせはどれか？",
+                correctAnswer: "内閣：東久邇宮稔彦（ひがしくにのみやなるひこ）内閣 ／ 文書：降伏文書（ミズーリ号艦上で調印）",
+                dummyAnswers: [
+                    "内閣：幣原喜重郎内閣 ／ 文書：サンフランシスコ平和条約",
+                    "内閣：吉田茂内閣 ／ 文書：日米安全保障条約",
+                    "内閣：片山哲内閣 ／ 文書：ポツダム宣言"
+                ],
+                explanation: "8月17日に成立した「東久邇宮稔彦内閣」（初の皇族内閣）のもと、1945年9月2日に東京湾の米戦艦ミズーリ号上で「降伏文書」に調印し、これによって連合国軍（GHQ）による占領統治が正式に始まりました！"
+            },
+            {
+                category: "24. 戦時下の朝鮮・台湾：皇民化政策と強制動員 (No.64)",
+                question: "日中戦争・太平洋戦争期に朝鮮や台湾で推進された「皇民化政策」と戦時動員に関する記述として、誤っているものはどれか？",
+                correctAnswer: "朝鮮と台湾では1937年から独自に衆議院議員選挙権と自治議会が認められ、民族固有の言語や姓名の使用が奨励された。",
+                dummyAnswers: [
+                    "神社参拝の強制、日本語教育の徹底、『皇国臣民ノ誓詞』の斉唱、日本式の氏名へ改めさせる「創氏改名」の強制などが行われた。",
+                    "戦局悪化に伴う兵力不足を補うため、朝鮮では1943年（1944年実施）、台湾では1945年に徴兵制が施行された。",
+                    "労働力不足を補うため多数の朝鮮人・中国人が日本本土や樺太の炭鉱・鉱山・軍需工場へ強制連行され、また戦地の慰安所に女性を強制的に動員する（従軍）慰安婦問題も生じた。"
+                ],
+                explanation: "戦時下の朝鮮・台湾では「皇民化政策」（神社参拝・日本語強制・『皇国臣民ノ誓詞』・創氏改名）によって民族のアイデンティティを奪う同化政策が強行され、さらに徴兵制・強制連行・（従軍）慰安婦などの過酷な動員が行われました！"
+            },
+            {
+                category: "25. プリントNo.64 総合まとめ（アジア・太平洋戦争の全貌） (No.64)",
+                question: "1939年の第二次世界大戦勃発から1945年の日本の敗戦までの流れとして、正しいものはどれか？",
+                correctAnswer: "第2次近衛内閣で大政翼賛会と日独伊三国同盟が結ばれ、南部仏印進駐に対する米国の石油全面禁輸（ABCD包囲陣）を経て、東条内閣のもと1941年12月8日に開戦した。ミッドウェー海戦・サイパン陥落・沖縄戦・広島長崎への原爆投下とソ連参戦を経て、鈴木貫太郎内閣がポツダム宣言を受諾して無条件降伏した。",
+                dummyAnswers: [
+                    "米内光政内閣が日独伊三国同盟と日ソ中立条約を締結し、近衛文麿内閣のもとでハワイ真珠湾奇襲攻撃が行われた。",
+                    "ミッドウェー海戦での大勝によって日本はアメリカ本土へ上陸したが、東久邇宮内閣が自ら戦争を中止した。",
+                    "朝鮮・台湾では皇民化政策が廃止され、大東亜会議にはイギリス・アメリカ・ソ連の首脳が出席した。"
+                ],
+                explanation: "全25問お疲れさまでした！第二次世界大戦勃発（平沼・阿部・米内内閣）→近衛新体制と三国同盟・日ソ中立条約・ABCD包囲陣→東条内閣の開戦と戦時総動員（翼賛選挙・学徒出陣・食糧管理法）→小磯・鈴木内閣での戦局悪化・沖縄戦・原爆・ポツダム宣言受諾・皇民化政策まで完璧にマスターしました！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            sound.startBGM();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Generate shuffled option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-2xl border-2 border-gray-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 transition-all flex items-center justify-between group shadow-sm';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-800 group-hover:bg-indigo-800 group-hover:text-white font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                            ${idx + 1}
+                        </span>
+                        <span class="text-xs md:text-sm font-bold text-gray-800 leading-snug">${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-800 transition-colors ml-2 shrink-0"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-400', 'text-red-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-red-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-red-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-red-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：アジア・太平洋戦争 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！第二次世界大戦勃発・近衛新体制・三国同盟と日ソ中立条約・ABCD包囲陣から、真珠湾奇襲・総動員体制・沖縄戦・原爆投下・ポツダム宣言受諾・皇民化政策まで完全にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！開戦前の外交の流れや戦時下の動員体制、敗戦までの時系列もしっかり整理できています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-sky-100 text-sky-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント64要点まとめ」ボタンから、内閣の交代順（平沼→阿部→米内→近衛→東条→小磯→鈴木→東久邇宮）や1945年8月の日付順を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'まずは下の「プリント64要点まとめ」を開いて、開戦前の外交転換・戦時総動員体制・敗戦への道の3つの柱をチェックしよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
